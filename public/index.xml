@@ -4,10 +4,18 @@
     <title>Mohit Sharma</title>
     <link>http://localhost:1313/</link>
     <description>Recent content on Mohit Sharma</description>
-    <generator>Hugo -- 0.164.0</generator>
+    <generator>Hugo -- 0.170.0</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 08 May 2024 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Principles</title>
+      <link>http://localhost:1313/blog/principles/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/blog/principles/</guid>
+      <description>&lt;h2 id=&#34;why-write-clichés&#34;&gt;Why write Clichés?&lt;/h2&gt;
+&lt;p&gt;Inspired by very sane and level-headed advice from multiple sources (&lt;a href=&#34;https://www.julian.ac/live/&#34; target=&#34;_blank&#34;&gt;julian.ac&lt;/a&gt;, &lt;a href=&#34;https://nabeelqu.co/principles&#34; target=&#34;_blank&#34;&gt;nabeel.qu&lt;/a&gt;), I decided to write my own set of battle-tested principles, advice that I would give myself, and anything that would inspire me. There are multiple benefits to this: it gives me social accountability to be true to the many words on this page, helps me reflect by actually writing and thinking (rather than just thinking and forgetting), and, above all, may help someone on a bad day.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Location</title>
       <link>http://localhost:1313/location/</link>
