@@ -14,3 +14,12 @@ Dostoevsky did a great service by formalizing such a powerful notion. The world 
 
 ![hopper_diner](https://www.edwardhopper.net/assets/img/paintings/nighthawks.jpg)
 *Nighthawks by Edward Hopper, taken from [here](https://www.edwardhopper.net/nighthawks.jsp). Depicts the fine line between solitude and loneliness perfectly for me.*
+
+![monet_sunrise](https://www.claude-monet.com/assets/img/paintings/impression-sunrise.jpg)
+*Impression Sunrise by Claude Monet, taken from [here](https://www.claude-monet.com/impression-sunrise.jsp). A good misty sunrise to start the day.*
+
+![dali_memory](https://www.moma.org/media/W1siZiIsIjYxOTY1OSJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=ef9155183ab6bba1)
+*The Persistence of Memory by Salvador Dali, taken from [here](https://www.moma.org/audio/playlist/3/163). An ode to our clockwork lives.*
+
+![isleDead_arnold](https://news.artnet.com/app/news-upload/gs://p-news-upload/2023/12/GettyImages-464436649-1024x545.jpg)
+*Isle of the Dead by Arnold Böcklin, taken from [here](https://news.artnet.com/art-world/arnold-bocklin-isle-of-the-dead-3-facts-2407245). No articulation for why I have it on my wall right now, but curious about why the painter made several versions of it.*

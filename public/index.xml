@@ -6,12 +6,19 @@
     <description>Recent content on Mohit Sharma</description>
     <generator>Hugo -- 0.170.0</generator>
     <language>en</language>
-    <lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 15 Nov 2026 23:12:52 +0900</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How these notebooks work</title>
+      <link>http://localhost:1313/notebooks/how-these-notebooks-work/</link>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
+      <guid>http://localhost:1313/notebooks/how-these-notebooks-work/</guid>
+      <description>What the stages, dates and tags on these pages mean, and where the idea comes from.</description>
+    </item>
     <item>
       <title>Principles</title>
       <link>http://localhost:1313/blog/principles/</link>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/blog/principles/</guid>
       <description>&lt;h2 id=&#34;why-write-clichés&#34;&gt;Why write Clichés?&lt;/h2&gt;
 &lt;p&gt;Inspired by very sane and level-headed advice from multiple sources (&lt;a href=&#34;https://www.julian.ac/live/&#34; target=&#34;_blank&#34;&gt;julian.ac&lt;/a&gt;, &lt;a href=&#34;https://nabeelqu.co/principles&#34; target=&#34;_blank&#34;&gt;nabeel.qu&lt;/a&gt;), I decided to write my own set of battle-tested principles, advice that I would give myself, and anything that would inspire me. There are multiple benefits to this: it gives me social accountability to be true to the many words on this page, helps me reflect by actually writing and thinking (rather than just thinking and forgetting), and, above all, may help someone on a bad day.&lt;/p&gt;</description>
@@ -19,49 +26,49 @@
     <item>
       <title>Location</title>
       <link>http://localhost:1313/location/</link>
-      <pubDate>Wed, 08 May 2024 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 08 May 2024 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/location/</guid>
       <description>Professor Dr von Igelfeld&amp;#39;s mailing and office addresses at the Institute of Romance Philology.</description>
     </item>
     <item>
       <title>Office Hours</title>
       <link>http://localhost:1313/officehours/</link>
-      <pubDate>Wed, 08 May 2024 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 08 May 2024 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/officehours/</guid>
       <description>Schedule and location for Professor Dr von Igelfeld&amp;#39;s office hours.</description>
     </item>
     <item>
       <title>Your Inner Hedgehog</title>
       <link>http://localhost:1313/papers/paper3/</link>
-      <pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 06 Apr 2021 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/papers/paper3/</guid>
       <description>This paper describes the inner hedgehog, a psychological condition widespread in academia. Published in the Journal of Socio-Experimental Psychology, 2021.</description>
     </item>
     <item>
       <title>List of Irregular Verbs Across Romance Languages</title>
       <link>http://localhost:1313/data/data1/</link>
-      <pubDate>Thu, 07 Mar 2013 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 07 Mar 2013 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/data/data1/</guid>
       <description>This dataset contains all irregular verbs in known Romance languages.</description>
     </item>
     <item>
       <title>Unusual Uses For Olive Oil</title>
       <link>http://localhost:1313/papers/paper1/</link>
-      <pubDate>Tue, 15 Jan 2013 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 15 Jan 2013 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/papers/paper1/</guid>
       <description>This paper reviews unusual uses for olive oil throughout the Mediterranean world. Published in the Journal of Oleic Science, 2013.</description>
     </item>
     <item>
       <title>The Finer Points of Sausage Dogs</title>
       <link>http://localhost:1313/papers/paper2/</link>
-      <pubDate>Tue, 28 Dec 2004 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Dec 2004 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/papers/paper2/</guid>
       <description>This paper studies the pulmonary efficiency of sausage dogs. Published in the Journal of Canine Science, 2004.</description>
     </item>
     <item>
       <title>Beauty will save the world</title>
       <link>http://localhost:1313/blog/beauty/</link>
-      <pubDate>Mon, 10 Mar 2003 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 10 Mar 2003 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/blog/beauty/</guid>
       <description>&lt;p&gt;Dostoevsky did a great service by formalizing such a powerful notion. The world is a museum of passion projects, and such beautiful projects and people have saved the world and will continue to save it. To that end, this is a live blog of any media that continues to inspire me.&lt;/p&gt;
 &lt;!-- ![empitness_machine_live](../images/emily_entrance.png)
@@ -72,21 +79,21 @@
     <item>
       <title>Lectures at the Villa of Reduced Circumstances</title>
       <link>http://localhost:1313/courses/course1/</link>
-      <pubDate>Mon, 10 Mar 2003 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 10 Mar 2003 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/courses/course1/</guid>
       <description>This graduate course presents classical results in Romance philology.</description>
     </item>
     <item>
       <title>Portugese Irregular Verbs</title>
       <link>http://localhost:1313/books/book1/</link>
-      <pubDate>Wed, 01 Jan 1997 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 01 Jan 1997 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/books/book1/</guid>
       <description>This book discusses Portugese irregular verbs in great details.</description>
     </item>
     <item>
       <title>Profanity in Early Irish</title>
       <link>http://localhost:1313/courses/course2/</link>
-      <pubDate>Sat, 16 Jun 1990 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 16 Jun 1990 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/courses/course2/</guid>
       <description>This undergraduate course discusses profanity in Early Irish.</description>
     </item>

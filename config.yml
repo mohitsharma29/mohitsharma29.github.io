@@ -1,6 +1,8 @@
 baseURL: "https://mohitsharma29.github.io/" 
 title: Mohit Sharma
 theme: PaperMod
+enableGitInfo: true  # "last tended" dates on notebooks come from git
+timeZone: "Asia/Tokyo"  # date-only front matter means midnight in Tokyo, not UTC
 
 # </br> <em>I am looking for internship opportunities in early 2026 and will be on the job market around that time.</em>
 
@@ -63,10 +65,11 @@ params:
     UseHugoToc: true
     comments: false
     math: true
+    repoContentURL: "https://github.com/mohitsharma29/mohitsharma29.github.io/commits/main/content"
     profileMode:
           enabled: true
           title: Mohit Sharma
-          subtitle: "I am a Postdoc at the Institute of Statistical Mathematics, Tokyo and Tohoku University, hosted by [Prof. Han Bao](https://hermite.jp/). My research interests include ML theory, responsible AI and more recently, problems at the intersection of Economics and ML. 
+          subtitle: "I am a Postdoc at Tohoku University and the Institute of Statistical Mathematics, Tokyo, hosted by [Prof. Han Bao](https://hermite.jp/). My research interests include ML theory, responsible AI and more recently, problems at the intersection of Economics and ML. 
           
           </br>
 
@@ -84,7 +87,7 @@ params:
 
           <!-- - **April 2025**: Started working as a Research Intern at <b>RIKEN-AIP</b> with Prof. Masashi Sugiyama. -->
           "
-          imageUrl: "img_black_white.jpg"
+          imageUrl: "new_pic_2026.jpg"
           imageWidth: 160
           imageHeight: 160
           buttons:

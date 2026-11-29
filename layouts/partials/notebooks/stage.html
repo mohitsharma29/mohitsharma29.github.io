@@ -1,0 +1,9 @@
+{{- /* Usage: partial "notebooks/stage.html" (dict "stage" "budding" "label" true) */ -}}
+{{- $stages := partial "notebooks/stages.html" . -}}
+{{- with .stage -}}
+{{- $s := lower . -}}
+<span class="nb-stage nb-stage--{{ $s }}" title="{{ index $stages $s | default $s }}">
+  <span class="nb-glyph" aria-hidden="true"></span>
+  {{- if $.label }}{{ $s }}{{ else }}<span class="nb-sr">{{ $s }}</span>{{ end -}}
+</span>
+{{- end -}}

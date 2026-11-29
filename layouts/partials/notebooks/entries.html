@@ -1,0 +1,10 @@
+{{- /* Dated log entries in one notebook: headings written as "### 2026-11-15: Title".
+       Returns a slice of dicts {date, title, anchor, page, key}; key sorts same-day entries newest-first by file position. */ -}}
+{{- $out := slice -}}
+{{- range $i, $m := findRESubmatch `(?m)^#{2,4}[ \t]+(\d{4}-\d{2}-\d{2})[ \t]*:?[ \t]*(.*?)[ \t]*$` .RawContent -}}
+  {{- $heading := replaceRE `^#{2,4}[ \t]+` "" (index $m 0) | strings.TrimSpace -}}
+  {{- $anchor := $heading | markdownify | plainify | htmlUnescape | anchorize -}}
+  {{- $title := index $m 2 | markdownify | plainify | htmlUnescape -}}
+  {{- $out = $out | append (dict "date" (index $m 1) "title" $title "anchor" $anchor "page" $ "key" (printf "%s-%04d" (index $m 1) (sub 9999 $i))) -}}
+{{- end -}}
+{{- return $out -}}

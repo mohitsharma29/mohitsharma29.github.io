@@ -1,0 +1,11 @@
+{{- $m := findRESubmatch `^(\d{4}-\d{2}-\d{2})\s*:?\s*` .PlainText 1 -}}
+{{- if and $m (ge .Level 2) -}}
+{{- $date := time.AsTime (index $m 0 1) -}}
+{{- $title := replaceRE `^\s*\d{4}-\d{2}-\d{2}\s*:?\s*` "" (string .Text) -}}
+<h{{ .Level }} id="{{ .Anchor }}" class="nb-entry">
+  <a class="nb-entry-date" href="#{{ .Anchor }}" title="Link to this entry"><time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "Jan 2, 2006" }}</time></a>
+  {{- with $title }}<span class="nb-entry-title">{{ . | safeHTML }}</span>{{ end }}
+</h{{ .Level }}>
+{{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>{{ .Text }}</h{{ .Level }}>
+{{- end -}}

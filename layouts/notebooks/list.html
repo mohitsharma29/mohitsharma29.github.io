@@ -1,0 +1,74 @@
+{{- define "main" }}
+{{- $nbs := .RegularPages }}
+{{- $stages := partial "notebooks/stages.html" . }}
+
+{{- /* Collect every dated entry across all notebooks: storage is by topic, this view is by time. */}}
+{{- $entries := slice }}
+{{- range $nbs }}{{ $entries = $entries | append (partial "notebooks/entries.html" .) }}{{ end }}
+
+<article class="nb-index">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  {{- with .Content }}
+  <div class="post-content nb-intro">{{ . }}</div>
+  {{- end }}
+
+  <dl class="nb-legend" id="stages">
+    {{- range slice "seedling" "budding" "evergreen" }}
+    <div>
+      <dt>{{ partial "notebooks/stage.html" (dict "stage" . "label" true) }}
+        <span class="nb-count">{{ len (where $nbs "Params.stage" .) }}</span></dt>
+      <dd>{{ index $stages . }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+
+  {{- if not $nbs }}
+  <p class="nb-empty">No notebooks yet.</p>
+  {{- else }}
+
+  {{- with $entries }}
+  <section aria-labelledby="nb-latest-h">
+    <h2 id="nb-latest-h">Latest entries</h2>
+    <ol class="nb-rows">
+      {{- range first 8 (sort . "key" "desc") }}
+      {{- $d := time.AsTime .date }}
+      <li>
+        <time datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "Jan 2, 2006" }}</time>
+        <div>
+          <a class="nb-row-title" href="{{ .page.RelPermalink }}#{{ .anchor }}">{{ .title | default "Untitled entry" }}</a>
+          <span class="nb-row-in">in {{ partial "notebooks/stage.html" (dict "stage" .page.Params.stage) }}{{ .page.Title }}</span>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <section aria-labelledby="nb-az-h">
+    <h2 id="nb-az-h">Index</h2>
+    {{- $prev := "" }}
+    {{- range $nbs.ByTitle }}
+      {{- $letter := upper (substr .Title 0 1) }}
+      {{- if ne $letter $prev }}
+        {{- if ne $prev "" }}</ul></div>{{ end }}
+        <div class="nb-group"><span class="nb-letter" aria-hidden="true">{{ $letter }}</span><ul>
+        {{- $prev = $letter }}
+      {{- end }}
+      {{- $n := len (partial "notebooks/entries.html" .) }}
+      <li>
+        {{ partial "notebooks/stage.html" (dict "stage" .Params.stage) | default "<span></span>" | safeHTML }}
+        <div>
+          <a class="nb-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- with .Description }}<span class="nb-desc">{{ . }}</span>{{ end }}
+          <span class="nb-when">{{ with $n }}{{ . }} {{ cond (eq . 1) "entry" "entries" }}, last{{ else }}Last{{ end }} tended {{ .Lastmod.Format "Jan 2, 2006" }}</span>
+        </div>
+      </li>
+    {{- end }}
+    {{- if ne $prev "" }}</ul></div>{{ end }}
+  </section>
+  {{- end }}
+</article>
+{{- end }}

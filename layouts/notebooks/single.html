@@ -1,0 +1,79 @@
+{{- define "main" }}
+{{- $here := .RelPermalink }}
+{{- $base := strings.TrimSuffix "/" $here }}
+{{- $slug := .File.ContentBaseName }}
+{{- $n := len (partial "notebooks/entries.html" .) }}
+
+<article class="post-single nb-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}{{ if .Draft }} <span class="nb-draft">(draft)</span>{{ end }}</h1>
+    {{- with .Description }}<p class="nb-lede">{{ . }}</p>{{ end }}
+
+    <dl class="nb-meta">
+      {{- with .Params.stage }}
+      <div><dt>Stage</dt><dd><a href="{{ "notebooks/#stages" | relURL }}">{{ partial "notebooks/stage.html" (dict "stage" . "label" true) }}</a></dd></div>
+      {{- end }}
+      <div><dt>Planted</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></dd></div>
+      <div><dt>Last tended</dt><dd><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></dd></div>
+      {{- with $n }}
+      <div><dt>Entries</dt><dd>{{ . }}</dd></div>
+      {{- end }}
+      {{- with .Params.confidence }}
+      <div><dt>Confidence</dt><dd>{{ . }}</dd></div>
+      {{- end }}
+      {{- with .Params.importance }}
+      <div><dt>Importance</dt><dd>{{ . }} of 10</dd></div>
+      {{- end }}
+    </dl>
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content">{{ .Content }}</div>
+  {{- end }}
+
+  {{- /* Incoming links: notebooks whose text links here, or that list this one under related. */}}
+  {{- $back := slice }}
+  {{- range where site.RegularPages "Section" "notebooks" }}
+    {{- if ne .RelPermalink $here }}
+      {{- $raw := .RawContent }}
+      {{- $hit := or (in $raw $here) (in $raw (print $base ")")) (in $raw (print $base "#")) }}
+      {{- with .Params.related }}{{ if in . $slug }}{{ $hit = true }}{{ end }}{{ end }}
+      {{- if $hit }}{{ $back = $back | append . }}{{ end }}
+    {{- end }}
+  {{- end }}
+
+  <footer class="nb-footer">
+    {{- with .Params.related }}
+    <section>
+      <h2>See also</h2>
+      <ul class="nb-links">
+        {{- range . }}{{ with site.GetPage (printf "/notebooks/%s" .) }}
+        <li>{{ partial "notebooks/stage.html" (dict "stage" .Params.stage) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}{{ end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- with $back }}
+    <section>
+      <h2>Linked from</h2>
+      <ul class="nb-links">
+        {{- range .ByTitle }}
+        <li>{{ partial "notebooks/stage.html" (dict "stage" .Params.stage) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- with site.Params.repoContentURL }}
+    <p class="nb-history"><a href="{{ . }}/{{ path.Join $.File.Path }}" rel="noopener" target="_blank">Full revision history on GitHub</a></p>
+    {{- end }}
+
+    {{- with .GetTerms "tags" }}
+    <ul class="post-tags">
+      {{- range . }}<li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </footer>
+</article>
+{{- end }}

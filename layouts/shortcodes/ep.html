@@ -1,0 +1,3 @@
+{{- /* Inline epistemic tag. In Markdown: {{< ep likely >}}  renders as  [likely] */ -}}
+{{- $level := .Get 0 | default "guessing" -}}
+<span class="ep ep--{{ $level | urlize }}">{{ $level }}</span>

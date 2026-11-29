@@ -1,0 +1,107 @@
+/* Notebooks: topic pages that grow over time.
+   One visual idea: a small gauge whose fill level shows how mature a page is. */
+
+.list:has(.nb-index) { background: var(--theme); }
+
+/* Growth-stage gauge */
+.nb-stage { white-space: nowrap; }
+.nb-glyph {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border: 1.5px solid var(--darkcolor);
+  border-radius: 50%;
+  vertical-align: 0.02em;
+  --fill: 0%;
+  background: linear-gradient(to top, var(--darkcolor) var(--fill), transparent var(--fill));
+}
+.nb-stage--seedling  .nb-glyph { --fill: 25%; }
+.nb-stage--budding   .nb-glyph { --fill: 65%; }
+.nb-stage--evergreen .nb-glyph { --fill: 100%; }
+.nb-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Index page */
+.nb-intro { margin-bottom: 28px; }
+.nb-index h2 { font-size: var(--headersize); font-weight: var(--semibold); margin: 40px 0 14px; }
+.nb-legend {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: var(--entrysize);
+}
+.nb-legend dt { font-weight: var(--semibold); margin-bottom: 4px; }
+.nb-legend dd { margin: 0; color: var(--secondary); line-height: 1.4; }
+.nb-count { color: var(--secondary); font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.nb-rows { list-style: none; padding: 0; margin: 0; font-size: var(--entrysize); }
+.nb-rows li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 6px 0; }
+.nb-rows time { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.nb-row-title { font-weight: var(--semibold); }
+.nb-row-in { display: block; color: var(--secondary); font-size: 13.5px; margin-top: 1px; }
+.nb-row-in .nb-glyph { width: 9px; height: 9px; margin-right: 5px; }
+
+.nb-group { display: grid; grid-template-columns: 2em 1fr; padding: 10px 0; border-top: 1px solid var(--border); }
+.nb-letter { color: var(--gray); font-size: var(--h1size); line-height: 1; padding-top: 2px; }
+.nb-group ul { list-style: none; margin: 0; padding: 0; }
+.nb-group li { display: grid; grid-template-columns: 18px 1fr; padding: 4px 0 10px; }
+.nb-group li > .nb-stage { padding-top: 5px; }
+.nb-group li .nb-glyph { margin-right: 0; }
+.nb-title { font-size: 17px; font-weight: var(--semibold); }
+.nb-title:hover, .nb-row-title:hover, .nb-links a:hover { box-shadow: 0 1px 0 var(--darkcolor); }
+.nb-desc { display: block; color: var(--content); font-size: var(--entrysize); margin-top: 2px; line-height: 1.45; }
+.nb-when { display: block; color: var(--secondary); font-size: 13px; margin-top: 2px; }
+.nb-empty { color: var(--secondary); margin-top: 24px; }
+
+/* Single notebook */
+.nb-lede { color: var(--secondary); font-size: var(--textsize); line-height: 1.4; margin-top: 8px; }
+.nb-draft { color: var(--secondary); font-weight: 400; font-size: 0.6em; }
+.nb-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 32px;
+  margin-top: 18px; padding: 12px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.nb-meta dt { color: var(--secondary); font-size: 12.5px; }
+.nb-meta dd { margin: 1px 0 0; color: var(--primary); }
+.nb-meta a { color: inherit; }
+
+/* Dated log entries: "### 2026-11-15: Title" in Markdown */
+.post-content .nb-entry {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+  margin: 34px 0 12px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.post-content .nb-entry-date {
+  font-size: 14px; font-weight: 400; color: var(--secondary);
+  font-variant-numeric: tabular-nums; box-shadow: none;
+}
+.post-content .nb-entry-date:hover { color: var(--darkcolor); box-shadow: 0 1px 0 var(--darkcolor); }
+.post-content .nb-entry-title { font-size: 19px; }
+.post-content .nb-entry:target .nb-entry-date { color: var(--darkcolor); }
+
+.nb-footer { margin-top: 48px; font-size: var(--entrysize); }
+.nb-footer section { padding: 14px 0; border-top: 1px solid var(--border); }
+.nb-footer h2 { font-size: 13.5px; font-weight: var(--semibold); color: var(--secondary); margin-bottom: 8px; }
+.nb-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.nb-history { padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px; }
+.nb-history a { color: var(--secondary); box-shadow: 0 1px 0 var(--tertiary); }
+.nb-footer .post-tags { margin-top: 18px; }
+
+/* Inline epistemic tags: {{< ep certain >}} {{< ep likely >}} {{< ep guessing >}} */
+.ep { font-size: 0.74em; color: var(--secondary); white-space: nowrap; vertical-align: 0.08em; }
+.ep::before { content: "["; }
+.ep::after  { content: "]"; }
+.ep--certain  { color: var(--primary); }
+.ep--likely   { color: var(--darkcolor); }
+.ep--guessing { font-style: italic; }
+
+@media (max-width: 600px) {
+  .nb-legend { grid-template-columns: 1fr; gap: 12px; }
+  .nb-rows li { grid-template-columns: 1fr; gap: 0; }
+  .nb-group { grid-template-columns: 1.6em 1fr; }
+}

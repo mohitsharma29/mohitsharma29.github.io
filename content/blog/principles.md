@@ -2,6 +2,7 @@
 title: "Principles"
 hidemeta: true
 date: 2026-11-15
+aliases: ["/principles/"]
 ---
 
 ## Why write Clichés?
