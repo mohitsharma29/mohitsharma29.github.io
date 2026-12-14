@@ -8,11 +8,32 @@
     <language>en</language>
     <atom:link href="http://localhost:1313/notebooks/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Theory Research in the Age of LLMs</title>
+      <link>http://localhost:1313/notebooks/theory-llms/</link>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
+      <guid>http://localhost:1313/notebooks/theory-llms/</guid>
+      <description>My best response to LLMs as a universal problem solver and some derived opinions from close colleagues.</description>
+    </item>
+    <item>
       <title>How these notebooks work</title>
       <link>http://localhost:1313/notebooks/how-these-notebooks-work/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/notebooks/how-these-notebooks-work/</guid>
       <description>What the stages, dates and tags on these pages mean, and where the idea comes from.</description>
+    </item>
+    <item>
+      <title>Beauty will save the world</title>
+      <link>http://localhost:1313/notebooks/beauty/</link>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0900</pubDate>
+      <guid>http://localhost:1313/notebooks/beauty/</guid>
+      <description>A running collection of art and media that keeps inspiring me.</description>
+    </item>
+    <item>
+      <title>Principles</title>
+      <link>http://localhost:1313/notebooks/principles/</link>
+      <pubDate>Thu, 06 Nov 2025 00:00:00 +0900</pubDate>
+      <guid>http://localhost:1313/notebooks/principles/</guid>
+      <description>Battle-tested advice I would give myself, and the principles I try to hold to.</description>
     </item>
   </channel>
 </rss>

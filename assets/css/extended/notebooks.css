@@ -105,3 +105,64 @@
   .nb-rows li { grid-template-columns: 1fr; gap: 0; }
   .nb-group { grid-template-columns: 1.6em 1fr; }
 }
+
+/* ---------- Maths ---------- */
+
+/* Wide display equations scroll sideways on a phone instead of stretching the page. */
+.post-content .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+/* Local preview only: notice shown when some LaTeX failed to parse. */
+.math-errors {
+  position: fixed; right: 14px; bottom: 14px; z-index: 99;
+  padding: 8px 12px; border-radius: 6px; cursor: pointer;
+  background: #b3261e; color: #fff; font-size: 13px;
+}
+
+/* ---------- Contents box and prerequisites ---------- */
+
+.nb-toc { margin: 0 0 var(--content-gap); padding: 14px 0; border-bottom: 1px solid var(--border); font-size: var(--entrysize); }
+.nb-toc h2 { font-size: 12.5px; font-weight: 400; color: var(--secondary); margin: 0 0 6px; }
+.nb-toc ol { list-style: none; margin: 0; padding: 0; column-gap: 32px; }
+.nb-toc ol:has(li:nth-child(6)) { columns: 2; }
+.nb-toc li { padding: 2px 0; break-inside: avoid; }
+.nb-toc a:hover { box-shadow: 0 1px 0 var(--darkcolor); }
+.nb-meta .nb-req + .nb-req::before { content: ", "; }
+
+/* ---------- Theorem-style boxes: "> [!theorem] Title" in Markdown ---------- */
+
+.post-content .nb-box { margin: 22px 0; padding: 1px 0 1px 18px; border-left: 2px solid var(--border); }
+.post-content .nb-box > p,
+.post-content .nb-box > ul,
+.post-content .nb-box > ol { margin-bottom: 12px; }
+.post-content .nb-box > :last-child { margin-bottom: 0; }
+.post-content .nb-box-head, .post-content .nb-box > summary { margin: 0 0 4px; font-size: 15.5px; }
+.post-content .nb-box-label { font-weight: var(--semibold); color: var(--primary); box-shadow: none; }
+.post-content a.nb-box-label:hover { color: var(--darkcolor); }
+.nb-box-title { margin-left: 0.35em; color: var(--primary); }
+.nb-box-title::before { content: "("; }
+.nb-box-title::after  { content: ")"; }
+
+/* Definitions and results: the statements a reader must be able to rely on. */
+.post-content .nb-kind--statement { border-left-color: var(--darkcolor); }
+
+/* Questions, exercises, problems: work left for the reader (or for me). */
+.post-content .nb-kind--task { border-left: 2px dotted var(--darkcolor); }
+
+/* The example to keep in mind for a whole chapter. */
+.post-content .nb-kind--prototype { border-left: 0; padding: 10px 14px; background: var(--code-bg); border-radius: 6px; }
+.post-content .nb-kind--prototype .nb-box-label { color: var(--darkcolor); }
+
+/* The one-line takeaway. */
+.post-content .nb-kind--moral { border-left: 0; padding: 12px 0; border-top: 1px solid var(--darkcolor); border-bottom: 1px solid var(--darkcolor); }
+.post-content .nb-kind--moral .nb-box-label { color: var(--darkcolor); }
+
+/* Proofs, solutions and anything folded with "-". */
+.post-content details.nb-box > summary { cursor: pointer; margin-bottom: 0; }
+.post-content details.nb-box[open] > summary { margin-bottom: 6px; }
+.post-content details.nb-box > summary::marker { color: var(--secondary); }
+.post-content .nb-kind--folded .nb-box-label { font-weight: 400; font-style: italic; color: var(--secondary); }
+.post-content .nb-box--proof[open] > p:last-child::after { content: "\220E"; float: right; margin-left: 8px; color: var(--secondary); }
+
+@media (max-width: 600px) {
+  .nb-toc ol:has(li:nth-child(6)) { columns: 1; }
+  .post-content .nb-box { padding-left: 14px; }
+}

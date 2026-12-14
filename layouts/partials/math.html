@@ -1,23 +1,61 @@
+{{- /* KaTeX renders, in the browser, the maths that Hugo marked at build time
+       (see layouts/_default/_markup/render-passthrough.html).
+       Shortcuts such as \R live in data/mathmacros.yml. */ -}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
-  onload="renderMathInElement(document.body);"></script>
-
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
         renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '$', right: '$', display: false},
-            {left: "\\begin{equation}", right: "\\end{equation}", display: true},
-            {left: "\\begin{equation*}", right: "\\end{equation*}", display: true},
-            {left: "\\begin{align}", right: "\\end{align}", display: true},
-            {left: "\\begin{align*}", right: "\\end{align*}", display: true},
-            {left: "\\begin{alignat}", right: "\\end{alignat}", display: true},
-            {left: "\\begin{gather}", right: "\\end{gather}", display: true},
-            {left: "\\begin{CD}", right: "\\end{CD}", display: true},
-          ],
-          throwOnError : false
+            delimiters: [
+                { left: "\\[", right: "\\]", display: true },
+                { left: "\\(", right: "\\)", display: false }
+            ],
+            macros: {{ site.Data.mathmacros | default dict | jsonify | safeJS }},
+            throwOnError: false
         });
+        // Keep punctuation that follows inline maths on the same line as the maths:
+        // a browser may otherwise wrap "$x$," between the formula and the comma.
+        // The punctuation is moved inside the formula's last unbreakable piece,
+        // keeping the font of the surrounding text.
+        document.querySelectorAll(".katex").forEach(function (k) {
+            if (k.closest(".katex-display")) return;
+            var el = k;  // KaTeX's auto-render wraps each formula in a bare <span>
+            while (!el.nextSibling && el.parentNode.childNodes.length === 1) el = el.parentNode;
+            var next = el.nextSibling;
+            var bases = k.querySelectorAll(".katex-html > .base");
+            var found = next && next.nodeType === 3 && next.nodeValue.match(/^[,.;:!?)\]]+/);
+            if (!found || !bases.length) return;
+            var text = getComputedStyle(el.parentNode);
+            var mark = document.createElement("span");
+            mark.textContent = found[0];
+            mark.style.cssText = "font-family:" + text.fontFamily + ";font-size:" + text.fontSize + ";font-style:" + text.fontStyle + ";font-weight:" + text.fontWeight;
+            bases[bases.length - 1].appendChild(mark);
+            next.nodeValue = next.nodeValue.slice(found[0].length);
+        });
+        {{- if hugo.IsServer }}
+        // Local preview only: say so when some maths did not render.
+        // KaTeX flags a parse error with .katex-error and prints an unknown command in red.
+        var bad = Array.from(document.querySelectorAll(".katex-error"));
+        document.querySelectorAll(".katex").forEach(function (k) {
+            if (k.querySelector('[style*="204, 0, 0"]')) bad.push(k);
+        });
+        // Maths left as raw text: unbalanced braces, or an environment not wrapped in $$.
+        var walker = document.createTreeWalker(document.querySelector(".post-content") || document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            var node = walker.currentNode;
+            if (/\\\(|\\\[|\\begin\{/.test(node.nodeValue) && !node.parentElement.closest("code, pre, script, style, .katex")) {
+                node.parentElement.style.outline = "2px solid #b3261e";
+                bad.push(node.parentElement);
+            }
+        }
+        if (bad.length) {
+            var note = document.createElement("div");
+            note.className = "math-errors";
+            note.textContent = bad.length + " piece" + (bad.length > 1 ? "s" : "") + " of maths did not render. Click to jump to the first.";
+            note.onclick = function () { bad[0].scrollIntoView({ block: "center" }); };
+            document.body.appendChild(note);
+        }
+        {{- end }}
     });
 </script>

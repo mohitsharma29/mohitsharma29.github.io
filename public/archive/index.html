@@ -13,10 +13,17 @@ Excellent notes on Non-linear Optimization.
 Excellent Books and Surveys: Fairness in Machine Learning, Performative Prediction.
 A useful resource sheet for foundations of Statistics (github).
 Philosophy finally accessible. (web).
+Bridging the AI divide between two cultures: Barbara E Engelhardt
+
+Older posts
+Two posts I no longer update.
+
+First Semester of Ph.D. in Review and some Reflections
+Getting comfortable with Machine Learning on Servers
 ">
 <meta name="author" content="Mohit Sharma">
 <link rel="canonical" href="http://localhost:1313/archive/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.fa94ea7dc5749d184d28e2bf02102eb9865b545ab74f00f27614b611dadf9ea2.css" integrity="sha256-&#43;pTqfcV0nRhNKOK/AhAuuYZbVFq3TwDydhS2EdrfnqI=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a610266befd8b03a19d0e8c17d5cf725e07335ae83677a06ccc7e12359fc16f5.css" integrity="sha256-phAma&#43;/YsDoZ0OjBfVz3JeBzNa6DZ3oGzMfhI1n8FvU=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -36,7 +43,8 @@ Philosophy finally accessible. (web).
 </noscript><meta property="og:url" content="http://localhost:1313/archive/">
   <meta property="og:site_name" content="Mohit Sharma">
   <meta property="og:title" content="Some helpful Resources">
-  <meta property="og:description" content=" Anything by: John Duchi, Aaditya Ramdas Excellent notes on Non-linear Optimization. Excellent Books and Surveys: Fairness in Machine Learning, Performative Prediction. A useful resource sheet for foundations of Statistics (github). Philosophy finally accessible. (web). ">
+  <meta property="og:description" content=" Anything by: John Duchi, Aaditya Ramdas Excellent notes on Non-linear Optimization. Excellent Books and Surveys: Fairness in Machine Learning, Performative Prediction. A useful resource sheet for foundations of Statistics (github). Philosophy finally accessible. (web). Bridging the AI divide between two cultures: Barbara E Engelhardt Older posts Two posts I no longer update.
+First Semester of Ph.D. in Review and some Reflections Getting comfortable with Machine Learning on Servers ">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -63,27 +71,61 @@ Philosophy finally accessible. (web).
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
-  onload="renderMathInElement(document.body);"></script>
-
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
         renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '$', right: '$', display: false},
-            {left: "\\begin{equation}", right: "\\end{equation}", display: true},
-            {left: "\\begin{equation*}", right: "\\end{equation*}", display: true},
-            {left: "\\begin{align}", right: "\\end{align}", display: true},
-            {left: "\\begin{align*}", right: "\\end{align*}", display: true},
-            {left: "\\begin{alignat}", right: "\\end{alignat}", display: true},
-            {left: "\\begin{gather}", right: "\\end{gather}", display: true},
-            {left: "\\begin{CD}", right: "\\end{CD}", display: true},
-          ],
-          throwOnError : false
+            delimiters: [
+                { left: "\\[", right: "\\]", display: true },
+                { left: "\\(", right: "\\)", display: false }
+            ],
+            macros: {"\\E":"\\mathbb{E}","\\N":"\\mathbb{N}","\\Prob":"\\mathbb{P}","\\Q":"\\mathbb{Q}","\\R":"\\mathbb{R}","\\Var":"\\operatorname{Var}","\\Z":"\\mathbb{Z}","\\abs":"\\left\\lvert #1 \\right\\rvert","\\argmax":"\\operatorname*{arg\\,max}","\\argmin":"\\operatorname*{arg\\,min}","\\eps":"\\varepsilon","\\given":"\\mid","\\ind":"\\mathbf{1}","\\norm":"\\left\\lVert #1 \\right\\rVert","\\set":"\\left\\{ #1 \\right\\}"},
+            throwOnError: false
         });
+        
+        
+        
+        
+        document.querySelectorAll(".katex").forEach(function (k) {
+            if (k.closest(".katex-display")) return;
+            var el = k;  
+            while (!el.nextSibling && el.parentNode.childNodes.length === 1) el = el.parentNode;
+            var next = el.nextSibling;
+            var bases = k.querySelectorAll(".katex-html > .base");
+            var found = next && next.nodeType === 3 && next.nodeValue.match(/^[,.;:!?)\]]+/);
+            if (!found || !bases.length) return;
+            var text = getComputedStyle(el.parentNode);
+            var mark = document.createElement("span");
+            mark.textContent = found[0];
+            mark.style.cssText = "font-family:" + text.fontFamily + ";font-size:" + text.fontSize + ";font-style:" + text.fontStyle + ";font-weight:" + text.fontWeight;
+            bases[bases.length - 1].appendChild(mark);
+            next.nodeValue = next.nodeValue.slice(found[0].length);
+        });
+        
+        
+        var bad = Array.from(document.querySelectorAll(".katex-error"));
+        document.querySelectorAll(".katex").forEach(function (k) {
+            if (k.querySelector('[style*="204, 0, 0"]')) bad.push(k);
+        });
+        
+        var walker = document.createTreeWalker(document.querySelector(".post-content") || document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            var node = walker.currentNode;
+            if (/\\\(|\\\[|\\begin\{/.test(node.nodeValue) && !node.parentElement.closest("code, pre, script, style, .katex")) {
+                node.parentElement.style.outline = "2px solid #b3261e";
+                bad.push(node.parentElement);
+            }
+        }
+        if (bad.length) {
+            var note = document.createElement("div");
+            note.className = "math-errors";
+            note.textContent = bad.length + " piece" + (bad.length > 1 ? "s" : "") + " of maths did not render. Click to jump to the first.";
+            note.onclick = function () { bad[0].scrollIntoView({ block: "center" }); };
+            document.body.appendChild(note);
+        }
     });
 </script>
+
  
 
 
@@ -124,11 +166,6 @@ Philosophy finally accessible. (web).
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/blog/" title="Live Blog">
-                    <span>Live Blog</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/notebooks/" title="Notebooks">
                     <span>Notebooks</span>
                 </a>
@@ -137,10 +174,9 @@ Philosophy finally accessible. (web).
     </nav>
 </header>
 
-    <main class="main"> 
+    <main class="main">
 <header class="page-header">
-  <h1>
-  </h1>
+  <h1></h1>
 </header>
 <div class="post-content"><ul>
 <li>Anything by: <a href="https://stanford.edu/~jduchi/" target="_blank">John Duchi</a>, <a href="https://www.stat.cmu.edu/~aramdas/" target="_blank">Aaditya Ramdas</a></li>
@@ -148,8 +184,14 @@ Philosophy finally accessible. (web).
 <li>Excellent Books and Surveys: <a href="https://fairmlbook.org/" target="_blank">Fairness in Machine Learning</a>, <a href="https://arxiv.org/pdf/2310.16608" target="_blank">Performative Prediction</a>.</li>
 <li>A useful resource sheet for foundations of Statistics (<a href="https://github.com/dobriban/stat-ml-edu" target="_blank">github</a>).</li>
 <li>Philosophy finally accessible. (<a href="https://ergo.org/new-to-philosophy" target="_blank">web</a>).</li>
+<li>Bridging the AI divide between two cultures: <a href="https://neurips.cc/virtual/2026/loc/sydney/invited-talk/178414" target="_blank">Barbara E Engelhardt</a></li>
 </ul>
-
+<h3 id="older-posts">Older posts</h3>
+<p>Two posts I no longer update.</p>
+<ul>
+<li><a href="/archive/first-semester/">First Semester of Ph.D. in Review and some Reflections</a></li>
+<li><a href="/archive/server/">Getting comfortable with Machine Learning on Servers</a></li>
+</ul>
 </div>
     </main>
     

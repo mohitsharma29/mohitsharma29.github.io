@@ -1,0 +1,9 @@
+{{- /* Chapters of one notebook: its "## " headings that are not dated entries,
+       in page order, as dicts {anchor, title}. Read from the rendered page. */ -}}
+{{- $out := slice -}}
+{{- range findRESubmatch `(?s)<h2 id="([^"]+)"([^>]*)>(.*?)</h2>` .Content -}}
+  {{- if not (in (index . 2) "nb-entry") -}}
+    {{- $out = $out | append (dict "anchor" (index . 1) "title" (index . 3 | plainify | htmlUnescape)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

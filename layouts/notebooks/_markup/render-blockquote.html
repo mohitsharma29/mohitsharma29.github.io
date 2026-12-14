@@ -1,0 +1,44 @@
+{{- /* Theorem-style boxes inside notebooks. In Markdown:
+
+         > [!theorem] Optional title
+         > Statement, with maths as usual.
+
+       Types and their labels are listed below; any other word works too and is used
+       as its own label. "proof" and "solution" start folded: add + to start open
+       ("> [!proof]+"). Any other type folds if you add - ("> [!example]-").
+       A quote without a [!type] line stays an ordinary quote. */ -}}
+{{- if eq .Type "alert" -}}
+{{- $type := .AlertType -}}
+{{- $labels := dict
+      "prototype" "Prototypical example" "definition" "Definition"
+      "theorem" "Theorem" "lemma" "Lemma" "proposition" "Proposition" "corollary" "Corollary"
+      "example" "Example" "remark" "Remark" "intuition" "Intuition" "abuse" "Abuse of notation"
+      "moral" "Moral" "question" "Question" "exercise" "Exercise" "problem" "Problem"
+      "proof" "Proof" "solution" "Solution" -}}
+{{- $kinds := dict
+      "definition" "statement" "theorem" "statement" "lemma" "statement" "proposition" "statement" "corollary" "statement"
+      "question" "task" "exercise" "task" "problem" "task"
+      "prototype" "prototype" "moral" "moral" "proof" "folded" "solution" "folded" -}}
+{{- $label := index $labels $type | default (strings.FirstUpper $type) -}}
+{{- $kind := index $kinds $type | default "aside" -}}
+{{- $title := .AlertTitle -}}
+{{- $id := "" }}{{ with $title }}{{ $id = printf "%s-%s" $type (. | plainify | htmlUnescape | anchorize) }}{{ end -}}
+{{- $folds := or (eq $kind "folded") (ne .AlertSign "") -}}
+{{- $open := or (eq .AlertSign "+") (and (ne $kind "folded") (ne .AlertSign "-")) -}}
+{{- if $folds -}}
+<details class="nb-box nb-box--{{ $type }} nb-kind--{{ $kind }}"{{ with $id }} id="{{ . }}"{{ end }}{{ if $open }} open{{ end }}>
+  <summary><span class="nb-box-label">{{ $label }}</span>{{ with $title }}<span class="nb-box-title">{{ . }}</span>{{ end }}</summary>
+  {{ .Text }}
+</details>
+{{- else -}}
+<div class="nb-box nb-box--{{ $type }} nb-kind--{{ $kind }}"{{ with $id }} id="{{ . }}"{{ end }}>
+  <p class="nb-box-head">
+    {{- if $id }}<a class="nb-box-label" href="#{{ $id }}" title="Link to this {{ lower $label }}">{{ $label }}</a>{{ else }}<span class="nb-box-label">{{ $label }}</span>{{ end -}}
+    {{- with $title }}<span class="nb-box-title">{{ . }}</span>{{ end -}}
+  </p>
+  {{ .Text }}
+</div>
+{{- end -}}
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

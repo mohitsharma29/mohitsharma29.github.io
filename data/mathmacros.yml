@@ -1,0 +1,17 @@
+# LaTeX shortcuts available in maths on every page.
+# One per line, in single quotes. #1, #2 are arguments.
+'\R': '\mathbb{R}'
+'\N': '\mathbb{N}'
+'\Z': '\mathbb{Z}'
+'\Q': '\mathbb{Q}'
+'\E': '\mathbb{E}'
+'\Prob': '\mathbb{P}'
+'\Var': '\operatorname{Var}'
+'\ind': '\mathbf{1}'
+'\eps': '\varepsilon'
+'\given': '\mid'
+'\argmax': '\operatorname*{arg\,max}'
+'\argmin': '\operatorname*{arg\,min}'
+'\abs': '\left\lvert #1 \right\rvert'
+'\norm': '\left\lVert #1 \right\rVert'
+'\set': '\left\{ #1 \right\}'

@@ -1,10 +1,12 @@
-{{- /* Dated log entries in one notebook: headings written as "### 2026-11-15: Title".
-       Returns a slice of dicts {date, title, anchor, page, key}; key sorts same-day entries newest-first by file position. */ -}}
+{{- /* Dated log entries of one notebook, in the order they appear on the page.
+       Read from the rendered page (the markup written by _markup/render-heading.html),
+       so anchors and titles are exactly what the page shows, maths included.
+       Returns dicts {date, title, anchor, page, key}; sorting by key, descending,
+       gives newest first and keeps same-day entries in page order. */ -}}
 {{- $out := slice -}}
-{{- range $i, $m := findRESubmatch `(?m)^#{2,4}[ \t]+(\d{4}-\d{2}-\d{2})[ \t]*:?[ \t]*(.*?)[ \t]*$` .RawContent -}}
-  {{- $heading := replaceRE `^#{2,4}[ \t]+` "" (index $m 0) | strings.TrimSpace -}}
-  {{- $anchor := $heading | markdownify | plainify | htmlUnescape | anchorize -}}
-  {{- $title := index $m 2 | markdownify | plainify | htmlUnescape -}}
-  {{- $out = $out | append (dict "date" (index $m 1) "title" $title "anchor" $anchor "page" $ "key" (printf "%s-%04d" (index $m 1) (sub 9999 $i))) -}}
+{{- $re := `(?s)<h[2-4] id="([^"]+)" class="nb-entry">.*?datetime="(\d{4}-\d{2}-\d{2})".*?</a>(?:<span class="nb-entry-title">(.*?)</span>)?\s*</h[2-4]>` -}}
+{{- range $i, $m := findRESubmatch $re .Content -}}
+  {{- $title := index $m 3 | plainify | htmlUnescape -}}
+  {{- $out = $out | append (dict "date" (index $m 2) "title" $title "anchor" (index $m 1) "page" $ "key" (printf "%s-%04d" (index $m 2) (sub 9999 $i))) -}}
 {{- end -}}
 {{- return $out -}}

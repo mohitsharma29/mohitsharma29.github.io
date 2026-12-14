@@ -1,0 +1,12 @@
+{{- /* Resources page: shows only what is written in content/archive/_index.md.
+       Pages kept in content/archive/ (old posts) are not listed as cards;
+       link to them by hand from _index.md.
+       The empty heading matches the other list pages of this site. */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1></h1>
+</header>
+{{- with .Content }}
+<div class="post-content">{{ . }}</div>
+{{- end }}
+{{- end }}

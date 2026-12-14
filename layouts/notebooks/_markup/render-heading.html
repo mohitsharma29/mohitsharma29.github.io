@@ -1,3 +1,6 @@
+{{- /* Headings inside notebooks. "### 2026-11-15: Title" is a dated log entry and is
+       shown as a date link plus title. partials/notebooks/entries.html reads these
+       entries back out of the rendered page, so keep the two files in step. */ -}}
 {{- $m := findRESubmatch `^(\d{4}-\d{2}-\d{2})\s*:?\s*` .PlainText 1 -}}
 {{- if and $m (ge .Level 2) -}}
 {{- $date := time.AsTime (index $m 0 1) -}}

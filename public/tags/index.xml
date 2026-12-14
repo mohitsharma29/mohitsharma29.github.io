@@ -10,8 +10,15 @@
     <item>
       <title>Meta</title>
       <link>http://localhost:1313/tags/meta/</link>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
       <guid>http://localhost:1313/tags/meta/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Personal</title>
+      <link>http://localhost:1313/tags/personal/</link>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0900</pubDate>
+      <guid>http://localhost:1313/tags/personal/</guid>
       <description></description>
     </item>
     <item>

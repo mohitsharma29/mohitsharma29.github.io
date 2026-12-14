@@ -28,9 +28,6 @@ menu:
         - name: Resources
           url: archive/
           weight: 4
-        - name: Live Blog
-          url: blog/
-          weight: 5
         - name: Notebooks
           url: notebooks/
           weight: 6
@@ -75,7 +72,7 @@ params:
 
           <!--### <u>Latest News</u></br></br>-->
 
-          - **September 2026**: Two papers accepted at <b>Neurips 2026</b>, titled <i>[Practical Estimation of the Bayes Optimal Fairness-Accuracy Tradeoff with Soft Labels](https://arxiv.org/pdf/2611.06027)</i> and <i>[Cost Efficient Fairness Audit Under Partial Feedback](https://arxiv.org/pdf/2510.03734)</i>, more details soon!
+          - **September 2026**: Two papers accepted at <b>Neurips 2026</b>, titled <i>[Practical Estimation of the Bayes Optimal Fairness-Accuracy Tradeoff with Soft Labels](https://arxiv.org/pdf/2611.06027)</i> and <i>[Cost Efficient Fairness Audit Under Partial Feedback](https://arxiv.org/pdf/2510.03734)</i>.
 
           - **August 2026**: Defended my PhD thesis titled <i>[On Recovering Fair and Accurate Classifiers with Imperfect Distributions](https://repository.iiitd.edu.in/xmlui/handle/123456789/2048)</i> at IIIT Delhi.</br>
 
@@ -105,8 +102,6 @@ params:
             #  url: tags/
             - name: Resources
               url: archive/
-            - name: Live Blog
-              url: blog/
             - name: Notebooks
               url: notebooks/
 
@@ -150,6 +145,19 @@ params:
 
 markup:
     goldmark:
+        extensions:
+            # Leave everything between maths delimiters untouched, so Markdown
+            # cannot eat backslashes, braces, stars or underscores in LaTeX.
+            # Multi-line maths (align, aligned, cases...) goes inside $$ ... $$.
+            passthrough:
+                enable: true
+                delimiters:
+                    block:
+                        - ['$$', '$$']
+                        - ['\[', '\]']
+                    inline:
+                        - ['$', '$']
+                        - ['\(', '\)']
         renderer:
             unsafe: true
     highlight:

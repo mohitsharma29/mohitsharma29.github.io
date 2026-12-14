@@ -1,7 +1,12 @@
 ---
-title: Beauty will save the world
-hidemeta: true
-date: 2003-03-10
+title: "Beauty will save the world"
+description: "A running collection of art and media that keeps inspiring me."
+date: 2026-03-01     # planted: when this page first went up
+stage: budding       # seedling | budding | evergreen
+tags: ["personal"]
+related: []
+aliases: ["/blog/beauty/"]   # the old address still works
+draft: false
 ---
 
 Dostoevsky did a great service by formalizing such a powerful notion. The world is a museum of passion projects, and such beautiful projects and people have saved the world and will continue to save it. To that end, this is a live blog of any media that continues to inspire me.
@@ -23,3 +28,6 @@ Dostoevsky did a great service by formalizing such a powerful notion. The world 
 
 ![isleDead_arnold](https://news.artnet.com/app/news-upload/gs://p-news-upload/2023/12/GettyImages-464436649-1024x545.jpg)
 *Isle of the Dead by Arnold Böcklin, taken from [here](https://news.artnet.com/art-world/arnold-bocklin-isle-of-the-dead-3-facts-2407245). No articulation for why I have it on my wall right now, but curious about why the painter made several versions of it.*
+
+![fuji_sunset](/fuji_sunset.jpg)
+*My own shot of a sunset with Mount Fuji, my best capture of Fuji yet. Without any articulation, I have started to understand why Mt. Fuji has been an inspiration for several artists, Japanese and International (maybe its audacious shape).

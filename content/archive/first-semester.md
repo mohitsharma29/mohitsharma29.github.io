@@ -1,6 +1,7 @@
 ---
 title: First Semester of Ph.D. in Review and some Reflections
 hidemeta: true
+aliases: ["/blog/first-semester/"]   # the old address still works
 ---
 
 ![Research Block](https://iiitd.ac.in/gallery/assets/img/Institute/institute18-4.jpg)

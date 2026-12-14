@@ -1,5 +1,6 @@
 ---
 title: "Notebooks"
+aliases: ["/blog/"]   # the Live Blog page used to live there
 description: "Topic notebooks on lectures, papers and course notes, revised as I go."
 ---
 

@@ -24,8 +24,27 @@
       {{- with .Params.importance }}
       <div><dt>Importance</dt><dd>{{ . }} of 10</dd></div>
       {{- end }}
+      {{- /* Prerequisites: notebooks listed under "requires" in the front matter. */}}
+      {{- $reqs := slice }}
+      {{- range .Params.requires }}{{ with site.GetPage (printf "/notebooks/%s" .) }}{{ $reqs = $reqs | append . }}{{ end }}{{ end }}
+      {{- with $reqs }}
+      <div><dt>Builds on</dt><dd>{{ range . }}<a class="nb-req" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</dd></div>
+      {{- end }}
     </dl>
   </header>
+
+  {{- /* Contents box: the page's "## " chapters, when the front matter says toc: true. */}}
+  {{- $chapters := partial "notebooks/chapters.html" . }}
+  {{- if and .Params.toc (gt (len $chapters) 1) }}
+  <nav class="nb-toc" aria-labelledby="nb-toc-h">
+    <h2 id="nb-toc-h">Contents</h2>
+    <ol>
+      {{- range $chapters }}
+      <li><a href="#{{ .anchor }}">{{ .title }}</a></li>
+      {{- end }}
+    </ol>
+  </nav>
+  {{- end }}
 
   {{- if .Content }}
   <div class="post-content">{{ .Content }}</div>
@@ -50,6 +69,22 @@
         {{- range . }}{{ with site.GetPage (printf "/notebooks/%s" .) }}
         <li>{{ partial "notebooks/stage.html" (dict "stage" .Params.stage) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
         {{- end }}{{ end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- /* Notebooks that list this one under "requires". */}}
+    {{- $next := slice }}
+    {{- range $p := where site.RegularPages "Section" "notebooks" }}
+      {{- with $p.Params.requires }}{{ if in . $slug }}{{ $next = $next | append $p }}{{ end }}{{ end }}
+    {{- end }}
+    {{- with $next }}
+    <section>
+      <h2>Leads to</h2>
+      <ul class="nb-links">
+        {{- range .ByTitle }}
+        <li>{{ partial "notebooks/stage.html" (dict "stage" .Params.stage) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
       </ul>
     </section>
     {{- end }}

@@ -1,0 +1,8 @@
+{{- /* Maths found by Hugo's passthrough extension ($...$, $$...$$, \(...\), \[...\]).
+       The LaTeX is HTML-escaped (so "a<b" cannot break the page) and wrapped in the
+       two delimiters KaTeX is told to look for in partials/math.html. */ -}}
+{{- if eq .Type "block" -}}
+\[{{ .Inner }}\]
+{{- else -}}
+\({{ .Inner }}\)
+{{- end -}}

@@ -1,8 +1,12 @@
 ---
 title: "Principles"
-hidemeta: true
-date: 2026-11-15
-aliases: ["/principles/"]
+description: "Battle-tested advice I would give myself, and the principles I try to hold to."
+date: 2025-11-06     # planted: when this page first went up
+stage: seedling       # seedling | budding | evergreen
+tags: ["personal"]
+related: []
+aliases: ["/principles/", "/blog/principles/"]   # the old addresses still work
+draft: false
 ---
 
 ## Why write Clichés?
@@ -11,6 +15,8 @@ Inspired by very sane and level-headed advice from multiple sources ([julian.ac]
 
 ### Battle-tested advice
 ##### Or what will definitely work
+
+- <u>Revisiting Advice and Great Essays</u>: A meta advice before considering any advice is to have your own collection of advice and articles that you resonate with. In ym experience, unless we go through bitter lessons to make some pieces of advice and lessons stick, its often necessary to revisit some ideas we aspire to subscribe to. In the current age of short attention spans and quick decision, I feel this deliberate exercise acts as an adversarial force to stop and think.
 
 - <u>Practice/Active Learning</u>: As one transitions from a full-time college life towards full-time jobs and more responsibilities, it's hard to be a dedicated full-time learner. In such a scenario, what works very well for me is identifying the subjects or topics I want to learn and creating an ambitious goal or project around them. It works very well for research topics, sports, and even cooking food. There is still a lot of merit to reading textbooks and learning for the sake of it, but if you are faced with decision paralysis when faced with a daunting new skill, approaching it as a project and clashing with the ambitious goal head-on at least breaks that paralysis. [Others](https://x.com/karpathy/status/1325154823856033793?lang=en) have also noted this. 
 
