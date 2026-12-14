@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>Notebooks | Mohit Sharma</title>
 <meta name="keywords" content="">
 <meta name="description" content="Topic notebooks on lectures, papers and course notes, revised as I go.">
 <meta name="author" content="Mohit Sharma">
-<link rel="canonical" href="http://localhost:1313/notebooks/">
+<link rel="canonical" href="https://mohitsharma29.github.io/notebooks/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.a610266befd8b03a19d0e8c17d5cf725e07335ae83677a06ccc7e12359fc16f5.css" integrity="sha256-phAma&#43;/YsDoZ0OjBfVz3JeBzNa6DZ3oGzMfhI1n8FvU=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="icon" href="https://mohitsharma29.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://mohitsharma29.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://mohitsharma29.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://mohitsharma29.github.io/apple-touch-icon.png">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/notebooks/index.xml">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/notebooks/">
+<link rel="alternate" type="application/rss+xml" href="https://mohitsharma29.github.io/notebooks/index.xml">
+<link rel="alternate" hreflang="en" href="https://mohitsharma29.github.io/notebooks/">
 <noscript>
     <style>
         #theme-toggle,
@@ -27,7 +27,7 @@
         }
 
     </style>
-</noscript><meta property="og:url" content="http://localhost:1313/notebooks/">
+</noscript><meta property="og:url" content="https://mohitsharma29.github.io/notebooks/">
   <meta property="og:site_name" content="Mohit Sharma">
   <meta property="og:title" content="Notebooks">
   <meta property="og:description" content="Topic notebooks on lectures, papers and course notes, revised as I go.">
@@ -47,7 +47,7 @@
       "@type": "ListItem",
       "position":  1 ,
       "name": "Notebooks",
-      "item": "http://localhost:1313/notebooks/"
+      "item": "https://mohitsharma29.github.io/notebooks/"
     }
   ]
 }
@@ -87,28 +87,6 @@
             bases[bases.length - 1].appendChild(mark);
             next.nodeValue = next.nodeValue.slice(found[0].length);
         });
-        
-        
-        var bad = Array.from(document.querySelectorAll(".katex-error"));
-        document.querySelectorAll(".katex").forEach(function (k) {
-            if (k.querySelector('[style*="204, 0, 0"]')) bad.push(k);
-        });
-        
-        var walker = document.createTreeWalker(document.querySelector(".post-content") || document.body, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) {
-            var node = walker.currentNode;
-            if (/\\\(|\\\[|\\begin\{/.test(node.nodeValue) && !node.parentElement.closest("code, pre, script, style, .katex")) {
-                node.parentElement.style.outline = "2px solid #b3261e";
-                bad.push(node.parentElement);
-            }
-        }
-        if (bad.length) {
-            var note = document.createElement("div");
-            note.className = "math-errors";
-            note.textContent = bad.length + " piece" + (bad.length > 1 ? "s" : "") + " of maths did not render. Click to jump to the first.";
-            note.onclick = function () { bad[0].scrollIntoView({ block: "center" }); };
-            document.body.appendChild(note);
-        }
     });
 </script>
 
@@ -122,8 +100,8 @@
 <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="Mohit Sharma">
-                <img src="http://localhost:1313/favicon.ico" alt="" aria-label="logo"
+            <a href="https://mohitsharma29.github.io/" accesskey="h" title="Mohit Sharma">
+                <img src="https://mohitsharma29.github.io/favicon.ico" alt="" aria-label="logo"
                     height="18"
                     width="18">Mohit Sharma</a>
             <div class="logo-switches">
@@ -131,7 +109,7 @@
         </div>
         <ul id="menu">
             <li>
-                <a href="http://localhost:1313/research/" title="Research">
+                <a href="https://mohitsharma29.github.io/research/" title="Research">
                     <span>Research</span>
                 </a>
             </li>
@@ -147,12 +125,12 @@
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archive/" title="Resources">
+                <a href="https://mohitsharma29.github.io/archive/" title="Resources">
                     <span>Resources</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/notebooks/" title="Notebooks">
+                <a href="https://mohitsharma29.github.io/notebooks/" title="Notebooks">
                     <span class="active">Notebooks</span>
                 </a>
             </li>
@@ -193,17 +171,41 @@
     <h2 id="nb-latest-h">Latest entries</h2>
     <ol class="nb-rows">
       <li>
-        <time datetime="2026-11-15">Nov 15, 2026</time>
+        <time datetime="2026-12-14">Dec 14, 2026</time>
         <div>
-          <a class="nb-row-title" href="/notebooks/how-these-notebooks-work/#2026-11-15-why-one-file-per-topic">Why one file per topic</a>
-          <span class="nb-row-in">in <span class="nb-stage nb-stage--budding" title="Taking shape. The main ideas are in place but still changing.">
-  <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">budding</span></span>How these notebooks work</span>
+          <a class="nb-row-title" href="/notebooks/theory-llms/">Theory Research in the Age of LLMs</a>
+          <span class="nb-row-in"><span class="nb-stage nb-stage--seedling" title="Rough notes. Expect gaps, and possibly errors.">
+  <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">seedling</span></span>updated</span>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-12-14">Dec 14, 2026</time>
+        <div>
+          <a class="nb-row-title" href="/notebooks/beauty/">Beauty will save the world</a>
+          <span class="nb-row-in"><span class="nb-stage nb-stage--budding" title="Taking shape. The main ideas are in place but still changing.">
+  <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">budding</span></span>updated</span>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-12-14">Dec 14, 2026</time>
+        <div>
+          <a class="nb-row-title" href="/notebooks/principles/">Principles</a>
+          <span class="nb-row-in"><span class="nb-stage nb-stage--seedling" title="Rough notes. Expect gaps, and possibly errors.">
+  <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">seedling</span></span>updated</span>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-11-29">Nov 29, 2026</time>
+        <div>
+          <a class="nb-row-title" href="/notebooks/how-these-notebooks-work/">How these notebooks work</a>
+          <span class="nb-row-in"><span class="nb-stage nb-stage--budding" title="Taking shape. The main ideas are in place but still changing.">
+  <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">budding</span></span>updated</span>
         </div>
       </li>
       <li>
         <time datetime="2026-11-15">Nov 15, 2026</time>
         <div>
-          <a class="nb-row-title" href="/notebooks/how-these-notebooks-work/#2026-11-15-planted">Planted</a>
+          <a class="nb-row-title" href="/notebooks/how-these-notebooks-work/#2026-11-15-why-one-file-per-topic">Why one file per topic</a>
           <span class="nb-row-in">in <span class="nb-stage nb-stage--budding" title="Taking shape. The main ideas are in place but still changing.">
   <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">budding</span></span>How these notebooks work</span>
         </div>
@@ -219,7 +221,7 @@
   <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">budding</span></span>
         <div>
           <a class="nb-title" href="/notebooks/beauty/">Beauty will save the world</a><span class="nb-desc">A running collection of art and media that keeps inspiring me.</span>
-          <span class="nb-when">Last tended Mar 1, 2026</span>
+          <span class="nb-when">Last tended Dec 14, 2026</span>
         </div>
       </li></ul></div>
         <div class="nb-group"><span class="nb-letter" aria-hidden="true">H</span><ul>
@@ -237,7 +239,7 @@
   <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">seedling</span></span>
         <div>
           <a class="nb-title" href="/notebooks/principles/">Principles</a><span class="nb-desc">Battle-tested advice I would give myself, and the principles I try to hold to.</span>
-          <span class="nb-when">Last tended Nov 6, 2025</span>
+          <span class="nb-when">Last tended Dec 14, 2026</span>
         </div>
       </li></ul></div>
         <div class="nb-group"><span class="nb-letter" aria-hidden="true">T</span><ul>
@@ -246,7 +248,7 @@
   <span class="nb-glyph" aria-hidden="true"></span><span class="nb-sr">seedling</span></span>
         <div>
           <a class="nb-title" href="/notebooks/theory-llms/">Theory Research in the Age of LLMs</a><span class="nb-desc">My best response to LLMs as a universal problem solver and some derived opinions from close colleagues.</span>
-          <span class="nb-when">Last tended Dec 12, 2026</span>
+          <span class="nb-when">Last tended Dec 14, 2026</span>
         </div>
       </li></ul></div>
   </section>

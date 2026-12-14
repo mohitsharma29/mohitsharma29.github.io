@@ -2,9 +2,25 @@
 {{- $nbs := .RegularPages }}
 {{- $stages := partial "notebooks/stages.html" . }}
 
-{{- /* Collect every dated entry across all notebooks: storage is by topic, this view is by time. */}}
+{{- /* The feed: storage is by topic, this view is by time. It holds two kinds of rows.
+       1. Every dated entry ("### 2026-11-15: Title") from every notebook.
+       2. One row per notebook, on the day it was last changed (from git), unless a dated
+          entry already covers that day. A notebook written with ordinary headings therefore
+          still shows up whenever it is updated; a dated heading is only needed to give an
+          update its own title. */}}
 {{- $entries := slice }}
-{{- range $nbs }}{{ $entries = $entries | append (partial "notebooks/entries.html" .) }}{{ end }}
+{{- range $nbs }}
+  {{- $own := partial "notebooks/entries.html" . }}
+  {{- $entries = $entries | append $own }}
+  {{- $newest := "" }}
+  {{- range $own }}{{ if gt .date $newest }}{{ $newest = .date }}{{ end }}{{ end }}
+  {{- $planted := .Date.Format "2006-01-02" }}
+  {{- $changed := .Lastmod.Format "2006-01-02" }}
+  {{- if gt $changed $newest }}
+    {{- $what := cond (gt $changed $planted) "updated" "planted" }}
+    {{- $entries = $entries | append (dict "date" $changed "what" $what "page" . "key" (printf "%s-0000" $changed)) }}
+  {{- end }}
+{{- end }}
 
 <article class="nb-index">
   <header class="page-header">
@@ -33,13 +49,18 @@
   <section aria-labelledby="nb-latest-h">
     <h2 id="nb-latest-h">Latest entries</h2>
     <ol class="nb-rows">
-      {{- range first 8 (sort . "key" "desc") }}
+      {{- range first 5 (sort . "key" "desc") }}
       {{- $d := time.AsTime .date }}
       <li>
         <time datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "Jan 2, 2006" }}</time>
         <div>
+          {{- if .what }}
+          <a class="nb-row-title" href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>
+          <span class="nb-row-in">{{ partial "notebooks/stage.html" (dict "stage" .page.Params.stage) }}{{ .what }}</span>
+          {{- else }}
           <a class="nb-row-title" href="{{ .page.RelPermalink }}#{{ .anchor }}">{{ .title | default "Untitled entry" }}</a>
           <span class="nb-row-in">in {{ partial "notebooks/stage.html" (dict "stage" .page.Params.stage) }}{{ .page.Title }}</span>
+          {{- end }}
         </div>
       </li>
       {{- end }}
